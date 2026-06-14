@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Attendance System</title>
+    <style>
+     body{
+    margin: 0;
+    padding: 0;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    background:
+    linear-gradient(
+        rgba(0,0,0,0.15),
+        rgba(0,0,0,0.15)
+    ),
+    url("image1.jpeg");
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    font-family: Arial, sans-serif;
+   }
+
+.login-box{
+    width: 400px;
+    background: rgba(255,255,255,0.9);
+    padding: 40px;
+    border-radius: 15px;
+
+    box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+
+    text-align: center;
+}
+
+.login-box h1{
+    margin-bottom: 25px;
+    color: #222;
+    font-size: 40px;
+}
+
+.login-box input{
+    width: 100%;
+    padding: 14px;
+    margin: 10px 0;
+
+    border: 1px solid #ccc;
+    border-radius: 8px;
+
+    font-size: 16px;
+    box-sizing: border-box;
+}
+
+.login-box input:focus{
+    outline: none;
+    border-color: #007bff;
+
+    box-shadow: 0 0 5px rgba(0,123,255,0.5);
+}
+
+.login-box button{
+    width: 100%;
+    padding: 14px;
+    margin-top: 15px;
+
+    background: #007bff;
+    color: white;
+
+    border: none;
+    border-radius: 30px;
+
+    font-size: 18px;
+    cursor: pointer;
+}
+
+.login-box button:hover{
+    background: #0056b3;
+}
+</style>
+</head>
+<center>
+
+<body>
+  <div class="login-box">
+    <h1>Student Attendance</h1>
+
+    <input type="text" id="studentId" placeholder="Student ID">
+
+    <input type="text" id="studentName" placeholder="Student Name">
+
+    <input type="text" id="department" placeholder="Department">
+
+    <button onclick="markAttendance()">Submit</button>
+</div>
+</body>
+<script>
+function markAttendance() {
+
+  const studentId =
+  document.getElementById("studentId").value;
+
+  const studentName =
+  document.getElementById("studentName").value;
+
+  const department =
+  document.getElementById("department").value;
+    fetch("https://script.google.com/macros/s/AKfycbwUOu2IxQtfVRpvK2uo4zFK7zZg3PODvwkrapWmAJPh3FShXrCdG2gjxrjJ8amzinEX/exec", {
+  method: "POST",
+  body: JSON.stringify({
+    studentId: studentId,
+    studentName: studentName,
+    department: department
+  })
+})
+.then(response => response.text())
+.then(data => {
+    alert(data);
+
+    document.getElementById("studentId").value = "";
+    document.getElementById("studentName").value = "";
+    document.getElementById("department").value = "";
+})
+.catch(error => {
+    alert("Error");
+});
+
+}
+
+</script>
+</center>
+</body>
+</html>
